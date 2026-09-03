@@ -20,6 +20,12 @@ import { historyCommand } from "./history";
 import { dateCommand } from "./date";
 import { echoCommand } from "./echo";
 import { manCommand } from "./man";
+import { themeCommand } from "./theme";
+import { sudoCommand } from "./sudo";
+import { quoteCommand } from "./quote";
+import { msgCommand } from "./msg";
+import { soundCommand } from "./sound";
+import { snakeCommand } from "./snake";
 
 let initialized = false;
 
@@ -47,6 +53,12 @@ export function registerAllCommands(): void {
   registry.register(dateCommand);
   registry.register(echoCommand);
   registry.register(manCommand);
+  registry.register(themeCommand);
+  registry.register(sudoCommand);
+  registry.register(quoteCommand);
+  registry.register(msgCommand);
+  registry.register(soundCommand);
+  registry.register(snakeCommand);
 
   initialized = true;
 }

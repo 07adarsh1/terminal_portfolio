@@ -1,5 +1,8 @@
-import React from "react";
+"use client";
+
+import React, { useSyncExternalStore } from "react";
 import { TERMINAL_CONSTANTS } from "@/terminal/constants";
+import { isSoundEnabled, toggleSound } from "@/terminal/audio";
 import { cn } from "@/lib/utils";
 
 interface TerminalStatusProps {
@@ -7,10 +10,21 @@ interface TerminalStatusProps {
   className?: string;
 }
 
+function subscribeToSound(callback: () => void) {
+  window.addEventListener("terminal-sound-change", callback);
+  return () => window.removeEventListener("terminal-sound-change", callback);
+}
+
 export const TerminalStatus: React.FC<TerminalStatusProps> = ({
   commandCount,
   className,
 }) => {
+  const soundOn = useSyncExternalStore(
+    subscribeToSound,
+    () => isSoundEnabled(),
+    () => false
+  );
+
   return (
     <footer
       aria-label="Terminal status bar"
@@ -25,7 +39,15 @@ export const TerminalStatus: React.FC<TerminalStatusProps> = ({
           <span>{TERMINAL_CONSTANTS.WORK_DIR}</span>
         </span>
         <span className="hidden md:inline">UTF-8</span>
-        <span>{commandCount} commands executed</span>
+        <span>{commandCount} commands</span>
+        <button
+          type="button"
+          onClick={() => toggleSound()}
+          aria-label="Toggle terminal mechanical audio feedback"
+          className="hover:text-[#F2F2F2] cursor-pointer"
+        >
+          SOUND: {soundOn ? "ON" : "OFF"}
+        </button>
       </div>
 
       <div className="flex items-center gap-3 text-[#A1A1A1]">

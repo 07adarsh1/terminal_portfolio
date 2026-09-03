@@ -6,6 +6,7 @@ import { parseCommand } from "@/terminal/parser";
 import { resolveCommand } from "@/terminal/resolver";
 import { useCommandHistory } from "./useCommandHistory";
 import { registerAllCommands } from "@/commands";
+import { playExecutionTone } from "@/terminal/audio";
 
 export function useTerminal() {
   const [input, setInput] = useState<string>("");
@@ -90,6 +91,7 @@ export function useTerminal() {
         }
       }
 
+      playExecutionTone();
       setIsExecuting(false);
     },
     [history, clearOutput]

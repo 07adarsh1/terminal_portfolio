@@ -1,4 +1,4 @@
-export type CommandCategory = "profile" | "work" | "connect" | "system" | "utility";
+export type CommandCategory = "profile" | "work" | "connect" | "system" | "utility" | "easter-egg";
 
 export type ResultType =
   | "text"

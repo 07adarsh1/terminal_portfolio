@@ -10,6 +10,7 @@ import { BootSequence } from "./BootSequence";
 import { CommandPalette } from "./CommandPalette";
 import { useTerminal } from "@/hooks/useTerminal";
 import { useCommandPalette } from "@/hooks/useCommandPalette";
+import { useTerminalTheme } from "@/hooks/useTerminalTheme";
 import { cn } from "@/lib/utils";
 
 interface TerminalShellProps {
@@ -35,6 +36,7 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   } = useTerminal();
 
   const palette = useCommandPalette();
+  const { styleVariables, themeName } = useTerminalTheme();
   const hasRunInitialRef = React.useRef(false);
 
   // Auto-run initial command if passed (e.g. from deep link or button)
@@ -53,7 +55,11 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       )}
     >
       {/* Terminal Window Container */}
-      <div className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-sm shadow-2xl overflow-hidden">
+      <div
+        data-theme={themeName}
+        style={styleVariables}
+        className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-sm shadow-2xl overflow-hidden transition-colors duration-200"
+      >
         {/* Window Header */}
         <TerminalHeader
           onOpenPalette={palette.open}

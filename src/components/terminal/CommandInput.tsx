@@ -6,6 +6,7 @@ import { Autocomplete } from "./Autocomplete";
 import { useAutocomplete } from "@/hooks/useAutocomplete";
 import { CommandHistory } from "@/terminal/history";
 import { AutocompleteSuggestion } from "@/terminal/autocomplete";
+import { playKeyClick } from "@/terminal/audio";
 import { cn } from "@/lib/utils";
 
 interface CommandInputProps {
@@ -134,7 +135,10 @@ export const CommandInput: React.FC<CommandInputProps> = ({
           ref={inputRef}
           type="text"
           value={input}
-          onChange={(e) => setInput(e.target.value)}
+          onChange={(e) => {
+            playKeyClick();
+            setInput(e.target.value);
+          }}
           onKeyDown={handleKeyDown}
           aria-label="Terminal command input"
           autoComplete="off"

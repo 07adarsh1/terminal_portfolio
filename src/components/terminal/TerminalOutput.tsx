@@ -13,6 +13,8 @@ import { CertificationsView } from "@/components/profile/CertificationsView";
 import { NeofetchView } from "@/components/system/NeofetchView";
 import { ManPageView } from "@/components/system/ManPageView";
 import { GitHubView } from "@/components/system/GitHubView";
+import { MessageView } from "@/components/system/MessageView";
+import { SnakeGame } from "@/components/system/SnakeGame";
 import { ProjectActions } from "@/components/projects/ProjectActions";
 import { TerminalPrompt } from "./TerminalPrompt";
 import { ProjectData, ProfileData, EducationItem, AchievementItem, CertificationItem } from "@/types";
@@ -188,6 +190,26 @@ function renderResult(
         />
       );
     }
+  }
+
+  // Direct Message Dispatch
+  if (res.command.startsWith("msg") || res.command.startsWith("message")) {
+    const textData = (res.data as { text?: string })?.text || "";
+    return (
+      <MessageView
+        initialText={textData}
+        onExecute={onExecute}
+      />
+    );
+  }
+
+  // Snake Mini-Game
+  if (res.command === "snake") {
+    return (
+      <SnakeGame
+        onExit={() => onExecute("clear")}
+      />
+    );
   }
 
   // Command Table (Help)
