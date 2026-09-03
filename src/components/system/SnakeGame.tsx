@@ -206,10 +206,28 @@ export const SnakeGame: React.FC<SnakeGameProps> = ({ onExit, className }) => {
         </div>
       </div>
 
-      {/* Grid Canvas */}
-      <div className="relative border border-[#242424] bg-[#080808] p-2 flex flex-col items-center justify-center font-mono leading-none tracking-widest overflow-hidden">
+      {/* Grid Canvas with Visible Terminal Walls */}
+      <div className="relative border border-[#242424] bg-[#080808] p-3 flex flex-col items-center justify-center font-mono leading-none tracking-widest overflow-hidden rounded-xs">
+        {/* Top Wall Boundary */}
+        <div className="flex text-[#C8FF00]/80 font-bold select-none">
+          <span className="w-3.5 h-3.5 flex items-center justify-center">┌</span>
+          {Array.from({ length: WIDTH }).map((_, i) => (
+            <span key={i} className="w-3.5 h-3.5 flex items-center justify-center">
+              ─
+            </span>
+          ))}
+          <span className="w-3.5 h-3.5 flex items-center justify-center">┐</span>
+        </div>
+
+        {/* Playfield Rows with Left/Right Walls */}
         {Array.from({ length: HEIGHT }).map((_, y) => (
-          <div key={y} className="flex">
+          <div key={y} className="flex items-center">
+            {/* Left Wall */}
+            <span className="w-3.5 h-3.5 flex items-center justify-center text-[#C8FF00]/80 font-bold select-none">
+              │
+            </span>
+
+            {/* Playfield Cells */}
             {Array.from({ length: WIDTH }).map((_, x) => {
               const isHead = snake[0].x === x && snake[0].y === y;
               const isBody =
@@ -250,13 +268,29 @@ export const SnakeGame: React.FC<SnakeGameProps> = ({ onExit, className }) => {
                 );
               }
               return (
-                <span key={x} className="w-3.5 h-3.5 flex items-center justify-center text-[#1E1E1E]">
+                <span key={x} className="w-3.5 h-3.5 flex items-center justify-center text-[#404040]">
                   ·
                 </span>
               );
             })}
+
+            {/* Right Wall */}
+            <span className="w-3.5 h-3.5 flex items-center justify-center text-[#C8FF00]/80 font-bold select-none">
+              │
+            </span>
           </div>
         ))}
+
+        {/* Bottom Wall Boundary */}
+        <div className="flex text-[#C8FF00]/80 font-bold select-none">
+          <span className="w-3.5 h-3.5 flex items-center justify-center">└</span>
+          {Array.from({ length: WIDTH }).map((_, i) => (
+            <span key={i} className="w-3.5 h-3.5 flex items-center justify-center">
+              ─
+            </span>
+          ))}
+          <span className="w-3.5 h-3.5 flex items-center justify-center">┘</span>
+        </div>
 
         {/* Overlay for Game Over or Paused */}
         {gameOver && (
