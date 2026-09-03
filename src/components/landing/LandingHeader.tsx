@@ -1,5 +1,4 @@
 import React from "react";
-import { Terminal } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface LandingHeaderProps {
@@ -14,15 +13,15 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
   return (
     <header
       className={cn(
-        "w-full flex items-center justify-between px-4 sm:px-8 py-4 font-mono text-xs z-10 border-b border-[#242424]/40 bg-[#080808]/80 backdrop-blur-xs",
+        "w-full flex items-center justify-between px-4 sm:px-8 py-3.5 font-mono text-xs z-10 border-b border-[#242424]/40 bg-[#080808]/80 backdrop-blur-xs select-none",
         className
       )}
     >
-      {/* Left branding mark */}
+      {/* Left branding mark: >_ ADARSH / TERMINAL */}
       <div className="flex items-center gap-2">
-        <Terminal className="w-4 h-4 text-[#C8FF00]" aria-hidden="true" />
-        <span className="font-bold tracking-widest text-[#F2F2F2]">
-          ADARSH<span className="text-[#C8FF00]">/</span>DEV
+        <span className="text-[#C8FF00] font-mono font-bold select-none">&gt;_</span>
+        <span className="font-bold tracking-wider text-[#F2F2F2]">
+          ADARSH / TERMINAL
         </span>
       </div>
 
@@ -32,15 +31,16 @@ export const LandingHeader: React.FC<LandingHeaderProps> = ({
         <span className="text-[#242424]">|</span>
         <span className="flex items-center gap-1.5">
           <span className="w-1.5 h-1.5 rounded-full bg-[#A3E635] animate-pulse" />
-          <span className="text-[#A3E635] font-semibold">STATUS: ONLINE</span>
+          <span className="text-[#A3E635] font-semibold tracking-wider">STATUS: ONLINE</span>
         </span>
       </div>
 
-      {/* Right mini trigger */}
+      {/* Right trigger [ OPEN SHELL ] */}
       <button
         type="button"
         onClick={onEnterTerminal}
-        className="text-[11px] font-semibold text-[#A1A1A1] hover:text-[#C8FF00] transition-colors cursor-pointer border border-[#242424] hover:border-[#C8FF00]/50 px-2.5 py-1 rounded-sm bg-[#0D0D0D] focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF00]"
+        aria-label="Open terminal shell"
+        className="text-[11px] font-semibold text-[#A1A1A1] hover:text-[#C8FF00] transition-colors cursor-pointer border border-[#242424] hover:border-[#C8FF00]/50 px-3 py-1.5 rounded-sm bg-[#0D0D0D] active:scale-95 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-[#C8FF00]"
       >
         [ OPEN SHELL ]
       </button>

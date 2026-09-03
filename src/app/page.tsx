@@ -71,7 +71,12 @@ export default function Home() {
           exit={
             reducedMotion
               ? undefined
-              : { opacity: 0, scale: 0.98, transition: { duration: 0.2 } }
+              : {
+                  opacity: 0,
+                  scale: 0.98,
+                  y: -6,
+                  transition: { duration: 0.25, ease: [0.16, 1, 0.3, 1] },
+                }
           }
           className="w-full min-h-screen"
         >
@@ -83,13 +88,23 @@ export default function Home() {
           initial={
             reducedMotion
               ? false
-              : { opacity: 0, y: 10, transition: { duration: 0.25 } }
+              : {
+                  opacity: 0,
+                  scale: 0.98,
+                  y: 12,
+                  transition: { duration: 0.3, ease: [0.16, 1, 0.3, 1] },
+                }
           }
-          animate={{ opacity: 1, y: 0 }}
+          animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={
             reducedMotion
               ? undefined
-              : { opacity: 0, y: -8, transition: { duration: 0.2 } }
+              : {
+                  opacity: 0,
+                  scale: 0.99,
+                  y: -8,
+                  transition: { duration: 0.2 },
+                }
           }
           className="w-full min-h-screen"
         >
