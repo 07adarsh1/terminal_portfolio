@@ -14,11 +14,13 @@ import { cn } from "@/lib/utils";
 
 interface TerminalShellProps {
   initialCommand?: string;
+  onExitToLanding?: () => void;
   className?: string;
 }
 
 export const TerminalShell: React.FC<TerminalShellProps> = ({
   initialCommand,
+  onExitToLanding,
   className,
 }) => {
   const {
@@ -53,7 +55,10 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
       {/* Terminal Window Container */}
       <div className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-sm shadow-2xl overflow-hidden">
         {/* Window Header */}
-        <TerminalHeader onOpenPalette={palette.open} />
+        <TerminalHeader
+          onOpenPalette={palette.open}
+          onExitToLanding={onExitToLanding}
+        />
 
         {/* Quick Commands Navigation Bar */}
         <QuickCommands onExecute={executeCommand} />
