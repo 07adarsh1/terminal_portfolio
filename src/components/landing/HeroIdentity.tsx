@@ -1,5 +1,4 @@
 import React from "react";
-import { profile } from "@/data/profile";
 import { cn } from "@/lib/utils";
 
 interface HeroIdentityProps {
@@ -30,15 +29,6 @@ export const HeroIdentity: React.FC<HeroIdentityProps> = ({ className }) => {
         I build intelligent, scalable web products with a focus on clean
         engineering and thoughtful experiences.
       </p>
-
-      {/* System Metadata Row: Education & CGPA */}
-      <div className="pt-2">
-        <div className="inline-flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 px-3.5 py-1.5 rounded-sm border border-[#242424] bg-[#0D0D0D] text-[10px] sm:text-[11px] text-[#A1A1A1] tracking-wider uppercase">
-          <span>B.TECH COMPUTER SCIENCE ENGINEERING</span>
-          <span className="text-[#383838] hidden sm:inline">&bull;</span>
-          <span className="text-[#C8FF00] font-semibold">CGPA {profile.cgpa}</span>
-        </div>
-      </div>
     </div>
   );
 };
