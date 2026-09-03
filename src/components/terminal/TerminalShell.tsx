@@ -49,15 +49,15 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
 
   return (
     <main
+      data-theme={themeName}
+      style={styleVariables}
       className={cn(
-        "w-full min-h-[100dvh] flex flex-col items-center justify-center p-0 sm:p-4 lg:p-6 bg-[#080808]",
+        "w-full min-h-[100dvh] flex flex-col items-center justify-center p-0 sm:p-4 lg:p-6 bg-[#080808] transition-colors duration-200",
         className
       )}
     >
       {/* Terminal Window Container */}
       <div
-        data-theme={themeName}
-        style={styleVariables}
         className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-sm shadow-2xl overflow-hidden transition-colors duration-200"
       >
         {/* Window Header */}
