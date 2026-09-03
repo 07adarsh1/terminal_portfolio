@@ -48,12 +48,12 @@ export const TerminalShell: React.FC<TerminalShellProps> = ({
   return (
     <main
       className={cn(
-        "w-full min-h-[100dvh] flex flex-col items-center justify-center p-0 sm:p-4 lg:p-6 bg-[#080808]",
+        "w-full min-h-[100dvh] flex flex-col items-center justify-center p-0 sm:p-6 md:p-8 lg:p-10 bg-[#080808]",
         className
       )}
     >
-      {/* Terminal Window Container */}
-      <div className="w-full max-w-6xl h-[100dvh] sm:h-[92dvh] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-sm shadow-2xl overflow-hidden">
+      {/* Terminal Window Container - Compact Command Center Proportions */}
+      <div className="w-full max-w-[94vw] sm:max-w-[86vw] lg:max-w-5xl xl:max-w-[1240px] h-[100dvh] sm:h-[78vh] min-h-[520px] max-h-[760px] flex flex-col bg-[#0D0D0D] border border-[#242424] sm:rounded-md shadow-[0_25px_70px_rgba(0,0,0,0.85)] overflow-hidden transition-all duration-200">
         {/* Window Header */}
         <TerminalHeader
           onOpenPalette={palette.open}
